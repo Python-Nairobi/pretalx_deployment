@@ -5,7 +5,8 @@ services:
     environment:
       POSTGRES_USER: pretalx
       POSTGRES_DB: pretalx
-      POSTGRES_PASSWORD: your_strong_db_password
+      # Fetches from .env
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - pretalx-db:/var/lib/postgresql/data
 
@@ -19,10 +20,15 @@ services:
     depends_on:
       - db
       - redis
+    # Map the .env variables to Pretalx's expected environment variables
+    environment:
+      PRETALX_DATABASE_PASSWORD: ${DB_PASSWORD}
+      PRETALX_MAIL_HOST: ${MAIL_HOST}
+      PRETALX_MAIL_USER: ${MAIL_USER}
+      PRETALX_MAIL_PASSWORD: ${MAIL_PASSWORD}
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
       - pretalx-data:/pretalx/data
-    # This command automatically runs database migrations and compiles assets on every boot
     command: >
       bash -c "python -m pretalx migrate &&
                python -m pretalx rebuild &&
@@ -36,6 +42,12 @@ services:
     depends_on:
       - db
       - redis
+    # Ensure background workers also have access to the email/db credentials
+    environment:
+      PRETALX_DATABASE_PASSWORD: ${DB_PASSWORD}
+      PRETALX_MAIL_HOST: ${MAIL_HOST}
+      PRETALX_MAIL_USER: ${MAIL_USER}
+      PRETALX_MAIL_PASSWORD: ${MAIL_PASSWORD}
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
       - pretalx-data:/pretalx/data
