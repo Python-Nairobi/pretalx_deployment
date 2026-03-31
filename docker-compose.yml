@@ -2,11 +2,11 @@ services:
   db:
     image: postgres:16-alpine
     restart: always
+    env_file:
+      - .env
     environment:
       POSTGRES_USER: pretalx
       POSTGRES_DB: pretalx
-      # Explicitly maps the password from .env
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - pretalx-db:/var/lib/postgresql/data
 
@@ -20,12 +20,9 @@ services:
     depends_on:
       - db
       - redis
-    environment:
-      # Explicitly maps the passwords from .env
-      PRETALX_DATABASE_PASSWORD: ${DB_PASSWORD}
-      PRETALX_MAIL_HOST: ${MAIL_HOST}
-      PRETALX_MAIL_USER: ${MAIL_USER}
-      PRETALX_MAIL_PASSWORD: ${MAIL_PASSWORD}
+    # This automatically passes all PRETALX_ variables straight from the file
+    env_file:
+      - .env
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
       - pretalx-data:/pretalx/data
@@ -42,12 +39,9 @@ services:
     depends_on:
       - db
       - redis
-    environment:
-      # Explicitly maps the passwords from .env
-      PRETALX_DATABASE_PASSWORD: ${DB_PASSWORD}
-      PRETALX_MAIL_HOST: ${MAIL_HOST}
-      PRETALX_MAIL_USER: ${MAIL_USER}
-      PRETALX_MAIL_PASSWORD: ${MAIL_PASSWORD}
+    # This automatically passes all PRETALX_ variables straight from the file
+    env_file:
+      - .env
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
       - pretalx-data:/pretalx/data
