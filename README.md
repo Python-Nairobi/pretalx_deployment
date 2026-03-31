@@ -48,7 +48,9 @@ Clone this repository to your server:
 ``` bash
 git clone [https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git](https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git) ~/pretalx-production
 cd ~/pretalx-production
-A. Environment Variables (.env)
+```
+
+### A. Environment Variables (.env)
 Never commit your actual credentials to Git. Create a .env file based on the provided template (if applicable) or create a new one:
 ```
 
