@@ -25,7 +25,7 @@ services:
       - .env
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
-      - pretalx-data:/pretalx/data
+      - ./data:/pretalx/data
     command: >
       bash -c "python -m pretalx migrate &&
                python -m pretalx rebuild &&
@@ -44,7 +44,7 @@ services:
       - .env
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
-      - pretalx-data:/pretalx/data
+      - ./data:/pretalx/data
     command: celery -A pretalx.celery_app worker -l info
 
 volumes:
