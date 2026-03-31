@@ -25,4 +25,4 @@ ENV PATH="$PATH:/pretalx/.local/bin"
 
 # Install the OFFICIAL Pretalx release directly from PyPI
 RUN pip install --user -U pip setuptools wheel && \
-    pip install --user pretalx gunicorn psycopg2-binary
+    pip install --user pretalx gunicorn psycopg2-binary redis

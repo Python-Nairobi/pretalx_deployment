@@ -2,6 +2,8 @@ services:
   db:
     image: postgres:16-alpine
     restart: always
+    env_file:
+      - .env
     environment:
       POSTGRES_USER: pretalx
       POSTGRES_DB: pretalx
@@ -21,6 +23,8 @@ services:
       - db
       - redis
     # Map the .env variables to Pretalx's expected environment variables
+    env_file:
+      - .env
     environment:
       PRETALX_DATABASE_PASSWORD: ${DB_PASSWORD}
       PRETALX_MAIL_HOST: ${MAIL_HOST}
