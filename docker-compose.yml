@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: pretalx
+      POSTGRES_DB: pretalx
+      POSTGRES_PASSWORD: your_strong_db_password
+    volumes:
+      - pretalx-db:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+
+  web:
+    build: .
+    restart: always
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
+      - pretalx-data:/pretalx/data
+    # This command automatically runs database migrations and compiles assets on every boot
+    command: >
+      bash -c "python -m pretalx migrate &&
+               python -m pretalx rebuild &&
+               gunicorn pretalx.wsgi --name pretalx --workers 4 --bind=0.0.0.0:8345"
+    ports:
+      - "127.0.0.1:8345:8345"
+
+  celery:
+    build: .
+    restart: always
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
+      - pretalx-data:/pretalx/data
+    command: celery -A pretalx.celery_app worker -l info
+
+volumes:
+  pretalx-db:
+  pretalx-data:
