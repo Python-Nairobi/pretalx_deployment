@@ -2,13 +2,11 @@ services:
   db:
     image: postgres:16-alpine
     restart: always
-    env_file:
-      - .env
     environment:
-      # Hardcoded non-sensitive values
       POSTGRES_USER: pretalx
       POSTGRES_DB: pretalx
-      # POSTGRES_PASSWORD is automatically injected from .env
+      # Explicitly maps the password from .env
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - pretalx-db:/var/lib/postgresql/data
 
@@ -22,9 +20,12 @@ services:
     depends_on:
       - db
       - redis
-    env_file:
-      - .env
-    # All PRETALX_ variables are now automatically injected from .env
+    environment:
+      # Explicitly maps the passwords from .env
+      PRETALX_DATABASE_PASSWORD: ${DB_PASSWORD}
+      PRETALX_MAIL_HOST: ${MAIL_HOST}
+      PRETALX_MAIL_USER: ${MAIL_USER}
+      PRETALX_MAIL_PASSWORD: ${MAIL_PASSWORD}
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
       - pretalx-data:/pretalx/data
@@ -41,8 +42,12 @@ services:
     depends_on:
       - db
       - redis
-    env_file:
-      - .env
+    environment:
+      # Explicitly maps the passwords from .env
+      PRETALX_DATABASE_PASSWORD: ${DB_PASSWORD}
+      PRETALX_MAIL_HOST: ${MAIL_HOST}
+      PRETALX_MAIL_USER: ${MAIL_USER}
+      PRETALX_MAIL_PASSWORD: ${MAIL_PASSWORD}
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
       - pretalx-data:/pretalx/data
