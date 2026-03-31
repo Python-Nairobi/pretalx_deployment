@@ -52,7 +52,6 @@ cd ~/pretalx-production
 
 ### A. Environment Variables (.env)
 Never commit your actual credentials to Git. Create a .env file based on the provided template (if applicable) or create a new one:
-```
 
 ``` bash
 nano .env
