@@ -29,7 +29,7 @@ services:
     command: >
       bash -c "python -m pretalx migrate &&
                python -m pretalx rebuild &&
-               gunicorn pretalx.wsgi --name pretalx --workers 4 --bind=0.0.0.0:8345"
+               gunicorn pretalx.wsgi --name pretalx --workers 4 --forwarded-allow-ips='*' --bind=0.0.0.0:8345"
     ports:
       - "127.0.0.1:8345:8345"
 
