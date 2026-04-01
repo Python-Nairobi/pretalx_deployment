@@ -53,3 +53,7 @@ services:
 volumes:
   pretalx-db:
   pretalx-data:
+
+networks:
+  default:
+    enable_ipv6: true
