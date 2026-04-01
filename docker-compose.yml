@@ -20,7 +20,8 @@ services:
     depends_on:
       - db
       - redis
-    # This automatically passes all PRETALX_ variables straight from the file
+    extra_hosts:
+      - "smtp.gmail.com:142.251.127.109"
     env_file:
       - .env
     volumes:
@@ -39,7 +40,8 @@ services:
     depends_on:
       - db
       - redis
-    # This automatically passes all PRETALX_ variables straight from the file
+    extra_hosts:
+      - "smtp.gmail.com:142.251.127.109"
     environment:
       PRETALX_DATABASE_PASSWORD: ${PRETALX_DATABASE_PASSWORD}
       PYTHONASYNCIODEBUG: 1
@@ -53,7 +55,3 @@ services:
 volumes:
   pretalx-db:
   pretalx-data:
-
-networks:
-  default:
-    enable_ipv6: true
