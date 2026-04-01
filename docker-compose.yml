@@ -48,7 +48,7 @@ services:
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
       - ./data:/pretalx/data
-    command: celery -A pretalx.celery_app worker -l info
+    command: celery -A pretalx.celery_app worker -l info && celery -A pretalx.celery_app worker -l debug
 
 volumes:
   pretalx-db:
