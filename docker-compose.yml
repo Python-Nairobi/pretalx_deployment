@@ -24,7 +24,7 @@ services:
       - .env
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
-      - ./data:/pretalx/data
+      - pretalx-data:/pretalx/data
       - ./gai.conf:/etc/gai.conf:ro
     command: >
       bash -c "python -m pretalx migrate &&
@@ -39,17 +39,13 @@ services:
     depends_on:
       - db
       - redis
-
-    environment:
-      PRETALX_DATABASE_PASSWORD: ${PRETALX_DATABASE_PASSWORD}
-      PYTHONASYNCIODEBUG: 1
     env_file:
       - .env
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
-      - ./data:/pretalx/data
+      - pretalx-data:/pretalx/data
       - ./gai.conf:/etc/gai.conf:ro
-    command: celery -A pretalx.celery_app worker -l info && celery -A pretalx.celery_app worker -l debug
+    command: celery -A pretalx.celery_app worker -l info
 
 volumes:
   pretalx-db:
