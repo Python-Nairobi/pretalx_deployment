@@ -25,6 +25,7 @@ services:
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
       - ./data:/pretalx/data
+      - ./gai.conf:/etc/gai.conf:ro
     command: >
       bash -c "python -m pretalx migrate &&
                python -m pretalx rebuild &&
@@ -47,6 +48,7 @@ services:
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
       - ./data:/pretalx/data
+      - ./gai.conf:/etc/gai.conf:ro
     command: celery -A pretalx.celery_app worker -l info && celery -A pretalx.celery_app worker -l debug
 
 volumes:
