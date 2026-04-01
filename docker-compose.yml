@@ -40,6 +40,9 @@ services:
       - db
       - redis
     # This automatically passes all PRETALX_ variables straight from the file
+    environment:
+      PRETALX_DATABASE_PASSWORD: ${PRETALX_DATABASE_PASSWORD}
+      PYTHONASYNCIODEBUG: 1
     env_file:
       - .env
     volumes:
