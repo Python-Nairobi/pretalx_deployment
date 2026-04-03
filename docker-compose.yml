@@ -24,7 +24,7 @@ services:
       - .env
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
-      - pretalx-data:/pretalx/data
+      - ./data:/pretalx/data
       - ./gai.conf:/etc/gai.conf:ro
     command: >
       bash -c "python -m pretalx migrate &&
@@ -43,7 +43,7 @@ services:
       - .env
     volumes:
       - ./pretalx.cfg:/etc/pretalx/pretalx.cfg:ro
-      - pretalx-data:/pretalx/data
+      - ./data:/pretalx/data
       - ./gai.conf:/etc/gai.conf:ro
     command: celery -A pretalx.celery_app worker -l info
 
