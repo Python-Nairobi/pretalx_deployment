@@ -1,4 +1,4 @@
-# pyconke_pretalx
+# Pretalx Deployment
 
 ## Pretalx Production Deployment (Custom Docker Hybrid)
 
